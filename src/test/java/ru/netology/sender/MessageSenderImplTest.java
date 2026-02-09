@@ -1,6 +1,7 @@
 package ru.netology.sender;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import ru.netology.entity.Country;
 import ru.netology.entity.Location;
 import ru.netology.geo.GeoServiceImpl;
@@ -18,14 +19,13 @@ public class MessageSenderImplTest {
     void MessageSenderImplTestRussionText() {
         //проверка на русский текст
         GeoServiceMock geoServiceMock = new GeoServiceMock();
-        geoServiceMock.location = new Location("MSK", Country.RUSSIA, "Lenina", 1);
-        GeoServiceImpl geoService = new GeoServiceImpl();
+        geoServiceMock.setLocation(new Location("MSK", Country.RUSSIA, "Lenina", 1));
 
         LocalizationServiceMock localizationServiceMock = new LocalizationServiceMock();
-        localizationServiceMock.country = Country.RUSSIA;
+        localizationServiceMock.setCountry(Country.RUSSIA); //country = Country.RUSSIA;
         LocalizationServiceImpl localizationService = new LocalizationServiceImpl();
 
-        assertEquals(localizationService.locale(localizationServiceMock.country), "Добро пожаловать");
+        assertEquals(localizationService.locale(localizationServiceMock.getCountry()), "Добро пожаловать");
         /*if (geoServiceMock.byIp(GeoServiceImpl.MOSCOW_IP).getCountry().equals(Country.RUSSIA)) {
             if (localizationService.locale(localizationServiceMock.country).equals("Добро пожаловать")) {
                 MessageSenderImpl messageSender = new MessageSenderImpl(geoService, localizationService);
@@ -40,14 +40,14 @@ public class MessageSenderImplTest {
     void MessageSenderImplTestEnglishText() {
         //проверка на английский текст
         GeoServiceMock geoServiceMock = new GeoServiceMock();
-        geoServiceMock.location = new Location("QWE", Country.USA, "Len", 1);
+        geoServiceMock.setLocation(new Location("QWE", Country.USA, "Len", 1));
         GeoServiceImpl geoService = new GeoServiceImpl();
 
         LocalizationServiceMock localizationServiceMock = new LocalizationServiceMock();
-        localizationServiceMock.country = Country.USA;
+        localizationServiceMock.setCountry(Country.USA);
         LocalizationServiceImpl localizationService = new LocalizationServiceImpl();
 
-        assertEquals(localizationService.locale(localizationServiceMock.country), "Welcome");
+        assertEquals(localizationService.locale(localizationServiceMock.getCountry()), "Welcome");
     }
 
     @Test
